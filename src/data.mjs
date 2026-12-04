@@ -89,6 +89,17 @@ export function loadData(){
   validate(d);d.papers=d.allPapers.filter(p=>!p.draft).sort(comparePapers);d.videos=d.allVideos.filter(p=>!p.draft).sort((a,b)=>b.year-a.year||(b.date||'').localeCompare(a.date||''));d.notes=d.allNotes.filter(p=>!p.draft).sort((a,b)=>b.date.localeCompare(a.date));
   d.topicMap=Object.fromEntries(d.topics.map(t=>[t.id,t]));return d;
 }
+/** Editor-only records, including drafts. Do not copy this into dist. */
+export function editorData(d = {
+  allPapers: collection('content/papers'),
+  allVideos: collection('content/videos'),
+  allNotes: collection('content/notes'),
+  topics: readJSON('content/topics.json')
+}){
+  const records = list => list.map(({_file,...record}) => record);
+  return {papers:records(d.allPapers),videos:records(d.allVideos),notes:records(d.allNotes),
+    topics:d.topics.map(({id,title}) => ({id,title}))};
+}
 export const missingAssets = d => d.assets.filter(a=>!fs.existsSync(path.join(ROOT,a.destination)));
 export function assetURL(d,id) {
   const a=d.assets.find(a=>a.id===id);if(!a)throw new Error(`Unknown document asset: ${id}`);

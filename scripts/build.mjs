@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {ROOT,loadData,slug,assetURL,publicPaper,paperVideos,hasVideo,missingAssets} from '../src/data.mjs';
+import {ROOT,loadData,editorData,slug,assetURL,publicPaper,paperVideos,hasVideo,missingAssets} from '../src/data.mjs';
 import {esc,a,href,prose,markdown,layout,pageHeading,paperCard,topicCard,authorLine,paperLinks,tags,videoCard,jsonForHTML,sharedImage} from '../src/html.mjs';
 
 export function build({quiet=false}={}){
@@ -118,7 +118,7 @@ export function build({quiet=false}={}){
  write('/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r=>`<url><loc>${esc(d.site.url+r.replace(/index\.html$/,''))}</loc></url>`).join('')}</urlset>`);
  page('/404.html','Page not found',pageHeading('404','This page is not here.')+`<p>The address may have changed during the move from Wix.</p><div class="actions">${a('/404.html','/','Home →','button')}${a('/404.html','/publications/','Search publications →','button secondary')}</div>`,{});
  write('/.nojekyll','');
- fs.writeFileSync(path.join(ROOT,'tools/editor-data.js'),'window.SITE_EDITOR_DATA = '+jsonForHTML({papers:d.allPapers.map(({_file,...p})=>p),videos:d.allVideos.map(({_file,...v})=>v),topics:d.topics.map(({id,title})=>({id,title})),notes:d.allNotes.map(({_file,...v})=>v)})+';\n');
+ fs.writeFileSync(path.join(ROOT,'tools/editor-data.js'),'window.SITE_EDITOR_DATA = '+jsonForHTML(editorData(d))+';\n');
  fs.writeFileSync(path.join(ROOT,'migration/build-report.json'),JSON.stringify({built_at:new Date().toISOString(),papers:d.papers.length,student_papers:d.papers.filter(p=>p.student_authors.length).length,topics:d.topics.length,coauthors:authorPeople.length,pages:routes.length,missing_wix_documents:missingAssets(d).map(x=>({id:x.id,destination:x.destination,url:x.url})),preview_noindex:d.site.preview_noindex},null,2)+'\n');
  if(!quiet)console.log(`Built ${routes.length} pages: ${d.papers.length} papers, ${d.topics.length} topics, ${authorPeople.length} coauthors.\nOutput: dist/\n${missingAssets(d).length} Wix-only documents still need local copies. Run npm run import:wix before moving the domain.\nIndexing: ${d.site.preview_noindex?'OFF (preview)':'ON'}.`);
  return {routes,d,out};

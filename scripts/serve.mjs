@@ -2,7 +2,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT} from '../src/data.mjs';
+import {ROOT,editorData} from '../src/data.mjs';
 import {build} from './build.mjs';
 const watch=process.argv.includes('--watch');
 const portArg=process.argv.indexOf('--port');
@@ -19,6 +19,16 @@ const server=http.createServer((req,res)=>{
  let name;
  try{name=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch{res.writeHead(400);return res.end('Invalid path.');}
  if(name==='/__dev/status'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify({generation,error:lastError}));}
+ if(name==='/__editor/records.json'){
+  const headers={'Content-Type':types['.json'],'Cache-Control':'no-store',
+    'Cross-Origin-Resource-Policy':'same-origin','X-Content-Type-Options':'nosniff'};
+  try{
+   const json=JSON.stringify(editorData());
+   res.writeHead(200,headers);return res.end(req.method==='HEAD'?'':json);
+  }catch(e){
+   res.writeHead(500,headers);return res.end(req.method==='HEAD'?'':JSON.stringify({error:e.message}));
+  }
+ }
  if(name.includes('\0')||name.includes('\\')||name.split('/').includes('..')){res.writeHead(400);return res.end('Invalid path.');}
  const root=name.startsWith('/__editor/')?path.join(ROOT,'tools'):path.join(ROOT,'dist');
  let rel=name.startsWith('/__editor/')?name.slice('/__editor/'.length):name.slice(1);
@@ -29,7 +39,7 @@ const server=http.createServer((req,res)=>{
  let code=200;
  if(!fs.existsSync(file)){file=path.join(ROOT,'dist','404.html');code=404;}
  const ext=path.extname(file),headers={'Content-Type':types[ext]||'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
- if(ext==='.html'&&watch){let html=fs.readFileSync(file,'utf8');const live=liveScript.replace(`let current=0`,`let current=${generation}`);html=html.replace('</body>',live+'</body>');res.writeHead(code,headers);return res.end(req.method==='HEAD'?'':html);}
+ if(ext==='.html'&&watch&&!name.startsWith('/__editor/')){let html=fs.readFileSync(file,'utf8');const live=liveScript.replace(`let current=0`,`let current=${generation}`);html=html.replace('</body>',live+'</body>');res.writeHead(code,headers);return res.end(req.method==='HEAD'?'':html);}
  const size=fs.statSync(file).size;
  // Range requests make locally hosted video seekable in the preview server.
  if(req.headers.range&&['.mp4','.webm','.pdf'].includes(ext)){
