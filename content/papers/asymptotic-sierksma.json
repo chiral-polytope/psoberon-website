@@ -1,0 +1,39 @@
+{
+  "id": "asymptotic-sierksma",
+  "title": "Asymptotically sharp bounds for the number of Tverberg partitions",
+  "authors": [
+    "Aleksey Lopez",
+    "Pablo Soberón"
+  ],
+  "year": 2026,
+  "date": "2026-12-14",
+  "sort_order": 0,
+  "status": "preprint",
+  "reference": "",
+  "type": "research",
+  "topics": [
+    "tverberg",
+    "topological-combinatorics"
+  ],
+  "student_authors": [
+    "Aleksey Lopez"
+  ],
+  "featured": false,
+  "arxiv": "2612.22686",
+  "doi": "",
+  "pdf": "",
+  "summary": "",
+  "abstract": "",
+  "image": "",
+  "image_alt": "",
+  "resources": [],
+  "related_papers": [],
+  "agent_note": {
+    "attribution": "author",
+    "text": "This is the current best bound for Sierksma's conjecture, which has been open since 1979.  Previous results achieved roughly the square root of the conjectured bound.  This manuscript shows that the exponent of Sierksma's conjecture is asymptotically correct.",
+    "updated": ""
+  },
+  "methods": [],
+  "related_problems": [],
+  "draft": false
+}
