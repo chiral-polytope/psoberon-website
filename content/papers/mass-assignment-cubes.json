@@ -1,0 +1,39 @@
+{
+  "id": "mass-assignment-cubes",
+  "title": "Partitions of mass assignments with hypercubes",
+  "authors": [
+    "Emmett Mighdoll",
+    "Pablo Soberón"
+  ],
+  "year": 2026,
+  "date": "2026-12-21",
+  "sort_order": 0,
+  "status": "preprint",
+  "reference": "",
+  "type": "research",
+  "topics": [
+    "mass-partitions",
+    "fair-division"
+  ],
+  "student_authors": [
+    "Emmett Mighdoll"
+  ],
+  "featured": false,
+  "arxiv": "2612.31138",
+  "doi": "",
+  "pdf": "",
+  "summary": "",
+  "abstract": "",
+  "image": "",
+  "image_alt": "",
+  "resources": [],
+  "related_papers": [],
+  "agent_note": {
+    "attribution": "author",
+    "text": "",
+    "updated": ""
+  },
+  "methods": [],
+  "related_problems": [],
+  "draft": false
+}
