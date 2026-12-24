@@ -1,0 +1,12 @@
+{
+  "id": "elementary-guth-katz",
+  "title": "An elementary proof of the Guth-Katz distinct distances bound",
+  "date": "2026-12-23",
+  "kind": "Elementary proof",
+  "topics": [],
+  "summary": "An elementary proof of the Guth-Katz theorem on distinct distances.  This proof uses no tools from algebraic geometry or polynomial partitioning.",
+  "body": "Available in HexagonMath https://hexagonmath.org/2612.06811v1",
+  "pdf": "https://hexagonmath.org/2612.06811v1",
+  "disclaimer": "",
+  "draft": false
+}
