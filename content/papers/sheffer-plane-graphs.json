@@ -1,0 +1,39 @@
+{
+  "id": "sheffer-plane-graphs",
+  "title": "Constrained Delaunay Charging Schemes for Plane Graphs",
+  "authors": [
+    "Rebecca Gabrielsson",
+    "Adam Sheffer",
+    "Pablo Soberón"
+  ],
+  "year": 2026,
+  "date": "2026-12-29",
+  "sort_order": 0,
+  "status": "preprint",
+  "reference": "",
+  "type": "research",
+  "topics": [
+    "graph-theory"
+  ],
+  "student_authors": [
+    "Rebecca Gabrielsson"
+  ],
+  "featured": false,
+  "arxiv": "2612.43708",
+  "doi": "",
+  "pdf": "",
+  "summary": "",
+  "abstract": "",
+  "image": "",
+  "image_alt": "",
+  "resources": [],
+  "related_papers": [],
+  "agent_note": {
+    "attribution": "author",
+    "text": "",
+    "updated": ""
+  },
+  "methods": [],
+  "related_problems": [],
+  "draft": false
+}
