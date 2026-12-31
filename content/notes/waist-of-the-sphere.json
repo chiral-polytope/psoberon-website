@@ -1,0 +1,12 @@
+{
+  "id": "waist-of-the-sphere",
+  "title": "The waist of the sphere via convex separation",
+  "date": "2026-12-31",
+  "kind": "Exploratory note",
+  "topics": [],
+  "summary": "The results of this paper were found with heavy LLM use.  As I was working on simplifying and extending the results, the same LLM alerted me of Wang's recent Zenodo preprints \\cites{WangHausdorff, WangCodimensionOne}.  The first one claims to prove Gromov's conjecture on Hausdorff measure when the image of the function is the Euclidean space $\\rr^k$.  The second claims to establish both sharp waist inequalities for targets of covering dimension one.\n\nThe results below prove the full covering dimension conjecture and the Hausdorff measure conjecture simultaneously (in the same fiber).  I believe that the solutions to such beautiful conjectures deserve to be fully understood and discussed, instead of being washed away in a flood of results.  As I prepare human-written versions, focused on proper explanation of the methods, I decided to upload this preliminary version available in Hexagon. ",
+  "body": "",
+  "pdf": "https://hexagonmath.org/2612.12957v1",
+  "disclaimer": "",
+  "draft": false
+}
